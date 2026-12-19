@@ -1,0 +1,882 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const CashEaseApp());
+}
+
+const purple = Color(0xFF6828B5);
+const darkPurple = Color(0xFF32105F);
+const lightPurple = Color(0xFFF3ECFC);
+
+class CashEaseApp extends StatelessWidget {
+  const CashEaseApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'CashEase',
+      theme: ThemeData(
+        primaryColor: purple,
+        scaffoldBackgroundColor: Colors.white,
+        fontFamily: 'Roboto',
+        useMaterial3: true,
+      ),
+      home: const SplashScreen(),
+    );
+  }
+}
+
+// SPLASH SCREEN
+
+class SplashScreen extends StatelessWidget {
+  const SplashScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Container(
+        width: double.infinity,
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [Color(0xFFAA20B5), darkPurple],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(Icons.account_balance_wallet,
+                size: 100, color: Colors.greenAccent),
+            const SizedBox(height: 15),
+            const Text(
+              'CashEase',
+              style: TextStyle(
+                fontSize: 38,
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 60),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white,
+                foregroundColor: purple,
+              ),
+              onPressed: () {
+                Navigator.push(context,
+                    MaterialPageRoute(builder: (_) => const AuthScreen()));
+              },
+              child: const Text('Get Started'),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// LOGIN AND SIGNUP
+
+class AuthScreen extends StatefulWidget {
+  const AuthScreen({super.key});
+
+  @override
+  State<AuthScreen> createState() => _AuthScreenState();
+}
+
+class _AuthScreenState extends State<AuthScreen> {
+  bool signup = true;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Column(
+          children: [
+            Container(
+              height: 220,
+              width: double.infinity,
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [purple, darkPurple],
+                ),
+                borderRadius: BorderRadius.vertical(
+                  bottom: Radius.circular(40),
+                ),
+              ),
+              child: const Center(
+                child: Text(
+                  'G  CashEase',
+                  style: TextStyle(
+                    fontSize: 36,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 50),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 25),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    signup ? 'Signup' : 'Login',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 22,
+                    ),
+                  ),
+                  const SizedBox(height: 25),
+                  const Text('Email'),
+                  const SizedBox(height: 7),
+                  const TextField(
+                    decoration: InputDecoration(
+                      hintText: 'Email',
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  const Text('Password'),
+                  const SizedBox(height: 7),
+                  const TextField(
+                    obscureText: true,
+                    decoration: InputDecoration(
+                      hintText: 'Password',
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                  const SizedBox(height: 35),
+                  PurpleButton(
+                    text: signup ? 'Signup' : 'Login',
+                    onTap: () {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const HomeScreen(),
+                        ),
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 15),
+                  Center(
+                    child: TextButton(
+                      onPressed: () {
+                        setState(() => signup = !signup);
+                      },
+                      child: Text(
+                        signup
+                            ? 'Already have an account? Login'
+                            : 'Create new account? Signup',
+                      ),
+                    ),
+                  )
+                ],
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// REUSABLE BUTTON
+
+class PurpleButton extends StatelessWidget {
+  final String text;
+  final VoidCallback onTap;
+
+  const PurpleButton({
+    super.key,
+    required this.text,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      height: 50,
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: purple,
+          foregroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(30),
+          ),
+        ),
+        onPressed: onTap,
+        child: Text(text),
+      ),
+    );
+  }
+}
+
+// HOME DASHBOARD
+
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  int selected = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Column(
+        children: [
+          Container(
+            height: 290,
+            width: double.infinity,
+            padding: const EdgeInsets.all(20),
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                colors: [purple, darkPurple],
+              ),
+              borderRadius: BorderRadius.vertical(
+                bottom: Radius.circular(35),
+              ),
+            ),
+            child: SafeArea(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: const [
+                      Text(
+                        'ⓖ CashEase',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Text(
+                        '🏅 1,972 Points',
+                        style: TextStyle(color: Colors.white),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 35),
+                  const Center(
+                    child: Column(
+                      children: [
+                        Text('Your Balance',
+                            style: TextStyle(color: Colors.white70)),
+                        SizedBox(height: 8),
+                        Text(
+                          'Rp 24.321.900',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 25,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 30),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      action(Icons.swap_horiz, 'Transfer'),
+                      action(Icons.add_card, 'Top Up'),
+                      action(Icons.account_balance_wallet, 'Withdraw'),
+                      action(Icons.more_horiz, 'More'),
+                    ],
+                  )
+                ],
+              ),
+            ),
+          ),
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('Send Again',
+                      style:
+                          TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 18),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      person(Icons.add, 'Add New'),
+                      person(Icons.person, 'Alexandria'),
+                      person(Icons.person, 'Immanuel'),
+                      person(Icons.person, 'Kayashina'),
+                    ],
+                  ),
+                  const SizedBox(height: 30),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: const [
+                      Text('Latest Transaction',
+                          style: TextStyle(
+                              fontSize: 18, fontWeight: FontWeight.bold)),
+                      Text('See all', style: TextStyle(color: Colors.teal)),
+                    ],
+                  ),
+                  transaction(Icons.swap_horiz, 'Transfer', 'Yesterday · 19:12',
+                      '-Rp 600.000', Colors.red),
+                  transaction(Icons.add_card, 'Top Up', 'May 29, 2023 · 19:12',
+                      '+Rp 260.000', Colors.green),
+                  transaction(Icons.wifi, 'Internet', 'May 16, 2023 · 17:34',
+                      '-Rp 350.000', Colors.red),
+                ],
+              ),
+            ),
+          )
+        ],
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: selected,
+        selectedItemColor: purple,
+        unselectedItemColor: Colors.grey,
+        type: BottomNavigationBarType.fixed,
+        onTap: (index) {
+          setState(() => selected = index);
+          if (index == 2) {
+            Navigator.push(
+                context, MaterialPageRoute(builder: (_) => const MenuScreen()));
+          }
+        },
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(icon: Icon(Icons.receipt), label: 'Report'),
+          BottomNavigationBarItem(icon: Icon(Icons.apps), label: 'Menu'),
+          BottomNavigationBarItem(icon: Icon(Icons.history), label: 'History'),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.person_outline), label: 'Profile'),
+        ],
+      ),
+    );
+  }
+
+  Widget action(IconData icon, String title) {
+    return GestureDetector(
+      onTap: () {
+        if (title == 'Transfer') {
+          Navigator.push(context,
+              MaterialPageRoute(builder: (_) => const TransferScreen()));
+        } else if (title == 'More') {
+          Navigator.push(
+              context, MaterialPageRoute(builder: (_) => const MenuScreen()));
+        }
+      },
+      child: Column(
+        children: [
+          CircleAvatar(
+            backgroundColor: Colors.white,
+            child: Icon(icon, color: purple),
+          ),
+          const SizedBox(height: 7),
+          Text(title,
+              style: const TextStyle(color: Colors.white, fontSize: 11)),
+        ],
+      ),
+    );
+  }
+
+  Widget person(IconData icon, String name) {
+    return Column(
+      children: [
+        CircleAvatar(
+          radius: 22,
+          backgroundColor: lightPurple,
+          child: Icon(icon, color: purple),
+        ),
+        const SizedBox(height: 6),
+        Text(name, style: const TextStyle(fontSize: 10)),
+      ],
+    );
+  }
+
+  Widget transaction(
+      IconData icon, String title, String date, String amount, Color color) {
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: CircleAvatar(
+        backgroundColor: lightPurple,
+        child: Icon(icon, color: purple),
+      ),
+      title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
+      subtitle: Text(date),
+      trailing: Text(
+        amount,
+        style: TextStyle(color: color, fontWeight: FontWeight.bold),
+      ),
+    );
+  }
+}
+
+// MAIN MENU
+
+class MenuScreen extends StatelessWidget {
+  const MenuScreen({super.key});
+
+  final List<String> menus = const [
+    'Transfer',
+    'Top Up',
+    'Withdraw',
+    'Request',
+    'Pulse & Data',
+    'Electricity',
+    'Online Ticket',
+    'Education',
+    'Insurance',
+    'Invest',
+    'Internet & TV Cable',
+    'Games Voucher',
+    'E-Money',
+    'Water',
+    'E-Commerce',
+    'Streaming'
+  ];
+
+  final List<IconData> icons = const [
+    Icons.swap_horiz,
+    Icons.add_card,
+    Icons.account_balance_wallet,
+    Icons.request_page,
+    Icons.phone_android,
+    Icons.bolt,
+    Icons.confirmation_number,
+    Icons.school,
+    Icons.favorite,
+    Icons.trending_up,
+    Icons.wifi,
+    Icons.sports_esports,
+    Icons.account_balance,
+    Icons.water_drop,
+    Icons.shopping_bag,
+    Icons.live_tv
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Column(
+        children: [
+          Container(
+            height: 170,
+            width: double.infinity,
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(colors: [purple, darkPurple]),
+              borderRadius: BorderRadius.vertical(
+                bottom: Radius.circular(30),
+              ),
+            ),
+            child: SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Row(
+                  children: const [
+                    BackButton(color: Colors.white),
+                    Text('CashEase',
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 22,
+                            fontWeight: FontWeight.bold)),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.all(18),
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: const [
+                    Text('Main Menu',
+                        style: TextStyle(
+                            fontSize: 18, fontWeight: FontWeight.bold)),
+                    Text('Edit Menu', style: TextStyle(color: Colors.teal)),
+                  ],
+                ),
+                const SizedBox(height: 25),
+                GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: menus.length,
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 4,
+                    childAspectRatio: 0.8,
+                  ),
+                  itemBuilder: (context, index) {
+                    return GestureDetector(
+                      onTap: () {
+                        if (index == 0) {
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (_) => const TransferScreen()));
+                        }
+                      },
+                      child: Column(
+                        children: [
+                          CircleAvatar(
+                            radius: 25,
+                            backgroundColor: lightPurple,
+                            child: Icon(icons[index], color: purple, size: 25),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            menus[index],
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(fontSize: 10),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                )
+              ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
+}
+
+// TRANSFER SCREEN
+
+class TransferScreen extends StatelessWidget {
+  const TransferScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Column(
+        children: [
+          Container(
+            height: 155,
+            width: double.infinity,
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(colors: [purple, darkPurple]),
+              borderRadius: BorderRadius.vertical(
+                bottom: Radius.circular(30),
+              ),
+            ),
+            child: SafeArea(
+              child: Row(
+                children: const [
+                  BackButton(color: Colors.white),
+                  Text('Transfer',
+                      style: TextStyle(color: Colors.white, fontSize: 22)),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 20),
+          Row(
+            children: [
+              transferOption(Icons.people, 'Transfer to Friends', context),
+              transferOption(
+                  Icons.account_balance, 'Transfer to Bank', context),
+            ],
+          ),
+          const Padding(
+            padding: EdgeInsets.all(20),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text('Latest Transfer',
+                  style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold)),
+            ),
+          ),
+          Expanded(
+            child: ListView(
+              children: [
+                transferPerson('Alexandria', 'Rp 600.000'),
+                transferPerson('Immanuel', 'Rp 200.000'),
+                transferPerson('Maybank - Alex...', 'Rp 745.000'),
+                transferPerson('Kayashina', 'Rp 57.000'),
+                transferPerson('BRI - Ahmad...', 'Rp 450.000'),
+                transferPerson('Ibrahimi', 'Rp 128.000'),
+              ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+  Widget transferOption(IconData icon, String title, BuildContext context) {
+    return Expanded(
+      child: GestureDetector(
+        onTap: () {
+          Navigator.push(context,
+              MaterialPageRoute(builder: (_) => const FriendTransferScreen()));
+        },
+        child: Container(
+          margin: const EdgeInsets.all(8),
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: lightPurple,
+            borderRadius: BorderRadius.circular(15),
+          ),
+          child: Column(
+            children: [
+              Icon(icon, color: purple, size: 30),
+              const SizedBox(height: 12),
+              Text(title, textAlign: TextAlign.center),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget transferPerson(String name, String amount) {
+    return ListTile(
+      leading: const CircleAvatar(
+        backgroundColor: lightPurple,
+        child: Icon(Icons.person, color: purple),
+      ),
+      title: Text(name),
+      trailing:
+          Text(amount, style: const TextStyle(fontWeight: FontWeight.bold)),
+    );
+  }
+}
+
+// TRANSFER TO FRIENDS
+
+class FriendTransferScreen extends StatefulWidget {
+  const FriendTransferScreen({super.key});
+
+  @override
+  State<FriendTransferScreen> createState() => _FriendTransferScreenState();
+}
+
+class _FriendTransferScreenState extends State<FriendTransferScreen> {
+  final phone = TextEditingController();
+  final amount = TextEditingController();
+  final notes = TextEditingController();
+
+  @override
+  void dispose() {
+    phone.dispose();
+    amount.dispose();
+    notes.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: purple,
+        foregroundColor: Colors.white,
+        title: const Text('Transfer to Friends'),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(22),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('Your Balance', style: TextStyle(color: Colors.grey)),
+            const Text('Rp 24.321.900',
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 35),
+            TextField(
+              controller: phone,
+              keyboardType: TextInputType.phone,
+              decoration: const InputDecoration(
+                hintText: 'Input Phone Number',
+                suffixIcon: Icon(Icons.contacts, color: purple),
+                border: UnderlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 30),
+            const Center(child: Text('Set Amount')),
+            TextField(
+              controller: amount,
+              keyboardType: TextInputType.number,
+              textAlign: TextAlign.center,
+              decoration: const InputDecoration(
+                hintText: 'Rp 0',
+                border: InputBorder.none,
+              ),
+              style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 25),
+            const Text('Notes (Optional)'),
+            const SizedBox(height: 10),
+            TextField(
+              controller: notes,
+              maxLines: 3,
+              decoration: InputDecoration(
+                hintText: 'Write your notes here',
+                filled: true,
+                fillColor: Colors.grey.shade100,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(15),
+                  borderSide: BorderSide.none,
+                ),
+              ),
+            ),
+            const Spacer(),
+            PurpleButton(
+              text: 'Proceed to Transfer',
+              onTap: () {
+                if (phone.text.isEmpty || amount.text.isEmpty) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Please enter phone number and amount'),
+                    ),
+                  );
+                  return;
+                }
+
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => SuccessScreen(
+                      amount: amount.text,
+                      phone: phone.text,
+                    ),
+                  ),
+                );
+              },
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// SUCCESS SCREEN
+
+class SuccessScreen extends StatelessWidget {
+  final String amount;
+  final String phone;
+
+  const SuccessScreen({
+    super.key,
+    required this.amount,
+    required this.phone,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: purple,
+      body: SafeArea(
+        child: Column(
+          children: [
+            const Spacer(),
+            Container(
+              margin: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(25),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(25),
+              ),
+              child: Column(
+                children: [
+                  const CircleAvatar(
+                    radius: 27,
+                    backgroundColor: Colors.green,
+                    child: Icon(Icons.check, color: Colors.white, size: 35),
+                  ),
+                  const SizedBox(height: 20),
+                  const Text('Transfer Successful',
+                      style: TextStyle(
+                          color: Colors.teal, fontWeight: FontWeight.bold)),
+                  const Text('Your transaction was successful'),
+                  const SizedBox(height: 25),
+                  Text(
+                    'Rp $amount',
+                    style: const TextStyle(
+                        fontSize: 28, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 25),
+                  const Text('Send to'),
+                  const SizedBox(height: 10),
+                  const Icon(Icons.person, size: 40, color: purple),
+                  Text(phone),
+                  const Divider(height: 35),
+                  const Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text('Transaction Details',
+                        style: TextStyle(fontWeight: FontWeight.bold)),
+                  ),
+                  const SizedBox(height: 15),
+                  detail('Payment', 'Rp $amount'),
+                  detail('Date', 'Today'),
+                  detail('Time', '10:30'),
+                  detail('Reference Number', 'CE-2026-001'),
+                  const Divider(height: 30),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text('Total Payment',
+                          style: TextStyle(color: purple)),
+                      Text('Rp $amount',
+                          style: const TextStyle(
+                              color: purple, fontWeight: FontWeight.bold)),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: OutlinedButton(
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(double.infinity, 48),
+                  foregroundColor: Colors.white,
+                  side: const BorderSide(color: Colors.white),
+                ),
+                onPressed: () {},
+                child: const Text('Share'),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(20),
+              child: PurpleButton(
+                text: 'Back to Home',
+                onTap: () {
+                  Navigator.pushAndRemoveUntil(
+                    context,
+                    MaterialPageRoute(builder: (_) => const HomeScreen()),
+                    (route) => false,
+                  );
+                },
+              ),
+            ),
+            const Spacer(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget detail(String title, String value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 7),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(title, style: const TextStyle(color: Colors.grey)),
+          Text(value, style: const TextStyle(fontWeight: FontWeight.w500)),
+        ],
+      ),
+    );
+  }
+}
